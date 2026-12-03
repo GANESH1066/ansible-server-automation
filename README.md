@@ -1,3 +1,4 @@
+
 # Ansible Server Automation & Monitoring
 
 This project uses Ansible to automate the provisioning and monitoring of a Linux Web Server.
@@ -10,3 +11,4 @@ This project uses Ansible to automate the provisioning and monitoring of a Linux
 
 ## How to run it:
 `ansible-playbook -i inventory.ini playbook.yml -K`
+<img width="1353" height="818" alt="image" src="https://github.com/user-attachments/assets/dd4c7f91-52ed-4574-8c32-822443001408" />

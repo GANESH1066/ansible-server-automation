@@ -1,0 +1,33 @@
+---
+- name: Configure Web Server
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Update all packages
+      dnf:
+        name: "*"
+        state: latest
+
+    - name: Install Nginx
+      dnf:
+        name: nginx
+        state: present
+
+    - name: Start and enable Nginx service
+      systemd:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Deploy the Disk Check script to /usr/local/bin
+      copy:
+        src: disk.sh
+        dest: /usr/local/bin/disk.sh
+        mode: '0755'
+
+    - name: Schedule the script to run every 5 minutes via Cron
+      cron:
+        name: "Run disk check script"
+        minute: "*/5"
+        job: "/usr/local/bin/disk.sh >> /var/log/disk_check.log 2>&1"

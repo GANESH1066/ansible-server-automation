@@ -2,9 +2,9 @@
 name: Ganesh
 role: Linux Sysadmin
 skills: 
-  -Bash
-  -Ansible
-  -Networking
+  - Bash
+  - Ansible
+  - Networking
 experience: 
-  -company: Self taught
-  -years: 1
+  - company: Self taught
+  - years: 1
